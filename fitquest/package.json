@@ -1,0 +1,30 @@
+{
+  "name": "fitquest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FitQuest — hybrid (web + Android) voice-coached workout, cardio tracking, BMI and diet planner",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,APP -c cyan,magenta \"npm:dev:api\" \"npm:dev:app\"",
+    "dev:api": "npm run dev -w @fitquest/api",
+    "dev:app": "npm run dev -w @fitquest/mobile",
+    "build": "npm run build -w @fitquest/mobile && npm run build -w @fitquest/api",
+    "build:web": "npm run build -w @fitquest/mobile",
+    "typecheck": "tsc -p apps/mobile/tsconfig.json --noEmit",
+    "android:add": "npm run build:web && cd apps/mobile && npx cap add android && npx cap sync android",
+    "android:sync": "npm run build:web && cd apps/mobile && npx cap sync android",
+    "android:open": "cd apps/mobile && npx cap open android",
+    "db:migrate": "npm run db:migrate -w @fitquest/api",
+    "db:seed": "npm run db:seed -w @fitquest/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
